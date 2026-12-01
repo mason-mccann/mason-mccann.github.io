@@ -28,3 +28,24 @@ a {
     color: #666;
     font-size: 0.9em;
 }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.dates {
+    color: #666;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+.project video {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+    background: black;
+}

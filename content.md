@@ -4,14 +4,16 @@ I'm a programmer who builds games.
 
 # Projects
 
-## COFFEE (Arcade, Simulation)
+## C.O.F.F.E.E. (Arcade, Simulation)
 
-Team size: TODO
-Dates: TODO (Mon YYYY – Mon YYYY)
+Team size: 8
+Dates: Sep 2024 – Apr 2025
 Role: Tech Lead
 Tech: C++, OpenGL, GLFW, GLEW, GLAD, ImGui
+Video: trailers/coffee-trailer.mp4
+Poster: trailers/coffee-poster.png
 
-COFFEE is a fast arcade barista simulator where you make coffee for a colorful cast of characters. Manage ingredients and remember recipes while on company time. Don't take too long or you'll have some unhappy customers!
+C.O.F.F.E.E. is a fast arcade barista simulator where you make coffee for a colorful cast of characters. Manage ingredients and remember recipes while on company time. Don't take too long or you'll have some unhappy customers!
 
 ### Leadership
 

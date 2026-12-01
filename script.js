@@ -1,5 +1,5 @@
 // Labels that can appear at the top of a project, like "Role: Tech Lead".
-const DETAIL_LABELS = ["Team size", "Dates", "Role", "Tech", "Link"];
+const DETAIL_LABELS = ["Team size", "Dates", "Role", "Tech", "Link", "Video", "Poster"];
 
 async function loadContent() {
 	const response = await fetch("content.md");
@@ -95,6 +95,16 @@ function renderProjects(projects) {
 			? `<a href="${linkMatch[2]}">${linkMatch[1]}</a>`
 			: "";
 
+		// A video is a path to a file in the site folder, like trailers/game.mp4
+		// A poster is an optional image shown before the video plays.
+		const posterAttribute = details["Poster"]
+			? ` poster="${encodeURI(details["Poster"])}"`
+			: "";
+
+		const videoHtml = details["Video"]
+			? `<video src="${encodeURI(details["Video"])}"${posterAttribute} controls preload="metadata" playsinline></video>`
+			: "";
+
 		const sectionsHtml = project.sections.map(section => `
 			<h4>${section.heading}</h4>
 			<ul>${section.items.map(item => `<li>${item}</li>`).join("")}</ul>
@@ -103,8 +113,12 @@ function renderProjects(projects) {
 		const card = document.createElement("article");
 		card.className = "project";
 		card.innerHTML = `
-			<h3>${project.title}</h3>
-			<p class="meta">${teamText} · ${details["Dates"]} · ${details["Role"]}</p>
+			<div class="card-header">
+				<h3>${project.title}</h3>
+				<span class="dates">${details["Dates"]}</span>
+			</div>
+			<p class="meta">${teamText} · ${details["Role"]}</p>
+			${videoHtml}
 			${descriptionHtml}
 			${techHtml}
 			${linkHtml}
