@@ -1,0 +1,30 @@
+body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background: #fafafa;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+nav a {
+    margin-right: 16px;
+}
+
+a {
+    color: #2563eb;
+}
+
+.project {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.tech {
+    color: #666;
+    font-size: 0.9em;
+}
