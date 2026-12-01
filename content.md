@@ -4,14 +4,14 @@ I'm a programmer who builds games.
 
 # Projects
 
-## COFFEE
+## COFFEE (Arcade, Simulation)
 
 Team size: TODO
 Dates: TODO (Mon YYYY – Mon YYYY)
 Role: Tech Lead
 Tech: C++, OpenGL, GLFW, GLEW, GLAD, ImGui
 
-TODO: one or two sentences on what the game is. Built in a custom C++ engine whose architecture I designed.
+COFFEE is a fast arcade barista simulator where you make coffee for a colorful cast of characters. Manage ingredients and remember recipes while on company time. Don't take too long or you'll have some unhappy customers!
 
 ### Leadership
 
