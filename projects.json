@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Project Name",
+    "description": "One or two sentences on what it is and what you did on it.",
+    "tech": ["C++", "OpenGL"],
+    "team": "Team of 5",
+    "link": "https://github.com/mason-mccann/some-repo",
+    "linkText": "View on GitHub"
+  },
+  {
+    "title": "Another Project",
+    "description": "One or two sentences on what it is and what you did on it.",
+    "tech": ["C#", "Unity"],
+    "team": "Solo",
+    "link": "https://mason-mccann.itch.io/some-game",
+    "linkText": "Play on itch.io"
+  }
+]
