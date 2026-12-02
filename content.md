@@ -17,7 +17,7 @@ C.O.F.F.E.E. is a fast arcade barista simulator where you make coffee for a colo
 
 ### Leadership
 
-- Acted as the team's producer: task tracking, production management, and assigning roles and responsibilities
+- Planned work, tracked tasks, and assigned roles and responsibilities
 - Reviewed teammates' commits and pushes
 - Helped teammates get unblocked
 
@@ -44,7 +44,8 @@ C.O.F.F.E.E. is a fast arcade barista simulator where you make coffee for a colo
 
 ### Text
 
-- Text, text box and customer dialogue rendering, each serializable and editable in the ImGui editor
+- Text, text box and customer dialogue rendering, all loaded from files
+- ImGui editor for changing text and text boxes while the game runs
 
 ### Gameplay
 
@@ -53,16 +54,17 @@ C.O.F.F.E.E. is a fast arcade barista simulator where you make coffee for a colo
 
 ## Supperless Slime
 
-Team size: TODO
-Dates: TODO (Mon YYYY – Mon YYYY)
+Team size: 4
+Dates: Jan – Apr 2024
 Role: Programmer
+Tech: C++, DGL, FMOD
 
-TODO: one or two sentences on what the game is.
+Supperless Slime is an action game about a hungry slime exploring an endless world. Attack the creatures and objects around you, collect the food they drop, and fill your bar to win.
 
 ### Procedural Generation
 
 - Procedurally generated tiles, enemies and environment pieces
-- Collectables and drops from enemies and the environment
+- Made food particles fly to the player, with the amount based on what was destroyed
 
 ### Gameplay and Physics
 
@@ -70,16 +72,17 @@ TODO: one or two sentences on what the game is.
 - Collisions
 - Physics, including knockback
 - Player attack
-- Player animations
+- Player bounce attack animation
 - Game balancing
 
 ## The Last of Goob
 
-Team size: TODO
-Dates: TODO (Mon YYYY – Mon YYYY)
+Team size: 3
+Dates: Oct – Dec 2023
 Role: Programmer
+Tech: C, CProcessing
 
-TODO: one or two sentences on what the game is.
+The Last of Goob is a survival game where you must stay alive until the timer runs out. You have only three shots. Pick up the ones that miss or wait for them to return, while the enemy gets faster and tougher.
 
 ### Gameplay
 
@@ -89,8 +92,7 @@ TODO: one or two sentences on what the game is.
 - Collisions
 - Tile map
 - World building
-- Win and lose states
-- UI/UX
+- Win condition: reaching the win screen when the timer runs out
 
 ### Programming
 
