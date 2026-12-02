@@ -58,6 +58,7 @@ Team size: 4
 Dates: Jan – Apr 2024
 Role: Programmer
 Tech: C++, DGL, FMOD
+Video: trailers/supperless-slime-trailer.mp4
 
 Supperless Slime is an action game about a hungry slime exploring an endless world. Attack the creatures and objects around you, collect the food they drop, and fill your bar to win.
 
