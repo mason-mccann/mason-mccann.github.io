@@ -6,8 +6,25 @@ async function loadContent() {
 	const text = await response.text();
 
 	const content = parseContent(text);
-	renderAbout(content.about);
-	renderProjects(content.projects);
+
+	// index.html has a project list; project.html has a single write-up.
+	if (document.getElementById("project-list")) {
+		renderAbout(content.about);
+		renderProjects(content.projects);
+	} else if (document.getElementById("writeup")) {
+		renderWriteup(content.projects);
+	}
+}
+
+// Turns a project title into the short name used in its write-up link.
+// "C.O.F.F.E.E. (Arcade, Simulation)" becomes "coffee".
+function slugify(title) {
+	return title
+		.replace(/\(.*?\)/g, "")
+		.toLowerCase()
+		.replace(/[.'’]/g, "")
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "");
 }
 
 // Turns the text of content.md into an object the render functions can use.
@@ -43,10 +60,15 @@ function parseContent(text) {
 		} else if (project === null) {
 			continue;
 		} else if (line.startsWith("### ")) {
-			section = { heading: line.slice(4), items: [] };
+			section = { heading: line.slice(4), blocks: [] };
 			project.sections.push(section);
-		} else if (line.startsWith("- ") && section !== null) {
-			section.items.push(line.slice(2));
+		} else if (section !== null) {
+			// Inside a "### " group, "- " lines are bullets and anything else is a paragraph.
+			if (line.startsWith("- ")) {
+				section.blocks.push({ type: "item", text: line.slice(2) });
+			} else {
+				section.blocks.push({ type: "paragraph", text: line });
+			}
 		} else if (isDetailLine(line)) {
 			const colon = line.indexOf(":");
 			const label = line.slice(0, colon);
@@ -105,10 +127,9 @@ function renderProjects(projects) {
 			? `<video src="${encodeURI(details["Video"])}"${posterAttribute} controls preload="metadata" playsinline></video>`
 			: "";
 
-		const sectionsHtml = project.sections.map(section => `
-			<h4>${section.heading}</h4>
-			<ul>${section.items.map(item => `<li>${item}</li>`).join("")}</ul>
-		`).join("");
+		const writeupHtml = project.sections.length > 0
+			? `<a class="writeup-button" href="project.html?p=${slugify(project.title)}">Read the write-up →</a>`
+			: "";
 
 		const card = document.createElement("article");
 		card.className = "project";
@@ -122,13 +143,63 @@ function renderProjects(projects) {
 			${descriptionHtml}
 			${techHtml}
 			${linkHtml}
-			<details>
-				<summary>What I did</summary>
-				${sectionsHtml}
-			</details>
+			${writeupHtml}
 		`;
 		container.appendChild(card);
 	}
+}
+
+// Builds the HTML for a project's "### " groups: headings, paragraphs and bullet lists.
+function renderSections(sections) {
+	return sections.map(section => {
+		let html = `<h3>${section.heading}</h3>`;
+		let listOpen = false;
+
+		for (const block of section.blocks) {
+			if (block.type === "item" && !listOpen) {
+				html += "<ul>";
+				listOpen = true;
+			} else if (block.type !== "item" && listOpen) {
+				html += "</ul>";
+				listOpen = false;
+			}
+			html += block.type === "item" ? `<li>${block.text}</li>` : `<p>${block.text}</p>`;
+		}
+
+		if (listOpen) {
+			html += "</ul>";
+		}
+		return html;
+	}).join("");
+}
+
+// Fills project.html with the write-up for the project named in the link, like project.html?p=coffee
+function renderWriteup(projects) {
+	const container = document.getElementById("writeup");
+	const slug = new URLSearchParams(window.location.search).get("p");
+	const project = projects.find(p => slugify(p.title) === slug);
+
+	if (!project) {
+		container.innerHTML = `<h2>Project not found</h2><p><a href="index.html#projects">Back to projects</a></p>`;
+		return;
+	}
+
+	const details = project.details;
+	const teamText = details["Team size"] === "1" ? "Solo" : `Team of ${details["Team size"]}`;
+	const techHtml = details["Tech"]
+		? `<p class="tech">${details["Tech"].split(",").map(t => t.trim()).join(" · ")}</p>`
+		: "";
+
+	document.title = `${project.title} | Mason McCann`;
+	container.innerHTML = `
+		<div class="card-header">
+			<h2>${project.title}</h2>
+			<span class="dates">${details["Dates"]}</span>
+		</div>
+		<p class="meta">${teamText} · ${details["Role"]}</p>
+		${techHtml}
+		${renderSections(project.sections)}
+	`;
 }
 
 loadContent();
