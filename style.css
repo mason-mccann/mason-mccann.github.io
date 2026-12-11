@@ -1,11 +1,38 @@
+/* Site colors. Change them here and the whole site follows. */
+:root {
+    color-scheme: dark;
+    --background: #12141a;   /* page */
+    --surface: #1b1e27;      /* project cards */
+    --border: #2c313d;
+    --text: #e4e6eb;
+    --text-muted: #9aa1ae;   /* dates, tech, team line */
+    --heading: #ffffff;
+    --accent: #2a9fd6;       /* cerulean: links, buttons, highlights */
+    --accent-text: #12141a;  /* text on top of the accent color */
+}
+
 body {
     font-family: system-ui, sans-serif;
     line-height: 1.6;
-    color: #222;
-    background: #fafafa;
+    color: var(--text);
+    background: var(--background);
     max-width: 800px;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+h1, h2, h3, h4 {
+    color: var(--heading);
+}
+
+h2 {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 4px;
+}
+
+.project h3,
+#writeup h2 {
+    border-bottom: none;
 }
 
 nav a {
@@ -13,19 +40,23 @@ nav a {
 }
 
 a {
-    color: #2563eb;
+    color: var(--accent);
 }
 
 .project {
-    background: white;
-    border: 1px solid #ddd;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 16px 20px;
     margin-bottom: 16px;
 }
 
+.meta {
+    color: var(--text-muted);
+}
+
 .tech {
-    color: #666;
+    color: var(--text-muted);
     font-size: 0.9em;
 }
 
@@ -38,7 +69,7 @@ a {
 }
 
 .dates {
-    color: #666;
+    color: var(--text-muted);
     font-size: 0.9em;
     white-space: nowrap;
 }
@@ -54,17 +85,23 @@ a {
     display: inline-block;
     margin-top: 8px;
     padding: 6px 14px;
-    border: 1px solid #2563eb;
+    border: 1px solid var(--accent);
     border-radius: 6px;
     text-decoration: none;
     font-weight: 500;
 }
 
 .writeup-button:hover {
-    background: #2563eb;
-    color: white;
+    background: var(--accent);
+    color: var(--accent-text);
 }
 
 #writeup h3 {
     margin-top: 28px;
+}
+
+footer {
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
 }
