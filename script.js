@@ -117,15 +117,7 @@ function renderProjects(projects) {
 			? `<a href="${linkMatch[2]}">${linkMatch[1]}</a>`
 			: "";
 
-		// A video is a path to a file in the site folder, like trailers/game.mp4
-		// A poster is an optional image shown before the video plays.
-		const posterAttribute = details["Poster"]
-			? ` poster="${encodeURI(details["Poster"])}"`
-			: "";
-
-		const videoHtml = details["Video"]
-			? `<video src="${encodeURI(details["Video"])}"${posterAttribute} controls preload="metadata" playsinline></video>`
-			: "";
+		const videoHtml = renderVideo(details["Video"], details["Poster"], project.title);
 
 		const writeupHtml = project.sections.length > 0
 			? `<a class="writeup-button" href="project.html?p=${slugify(project.title)}">Read the write-up →</a>`
@@ -147,6 +139,31 @@ function renderProjects(projects) {
 		`;
 		container.appendChild(card);
 	}
+}
+
+// Builds the player for a project's "Video:" line. The video can be either:
+// - a path to a file in the site folder, like trailers/game.mp4
+//   (a poster is an optional image shown before it plays), or
+// - a YouTube link, like https://www.youtube.com/watch?v=ID or https://youtu.be/ID
+function renderVideo(video, poster, title) {
+	if (!video) {
+		return "";
+	}
+
+	const youtubeId = getYouTubeId(video);
+	if (youtubeId) {
+		// youtube-nocookie.com doesn't set tracking cookies until the visitor presses play.
+		return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}" title="${title} trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+	}
+
+	const posterAttribute = poster ? ` poster="${encodeURI(poster)}"` : "";
+	return `<video src="${encodeURI(video)}"${posterAttribute} controls preload="metadata" playsinline></video>`;
+}
+
+// Returns the video ID from a YouTube link, or null if it isn't one.
+function getYouTubeId(link) {
+	const match = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+	return match ? match[1] : null;
 }
 
 // Builds the HTML for a project's "### " groups: headings, paragraphs and bullet lists.

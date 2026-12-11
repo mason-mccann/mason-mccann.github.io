@@ -81,6 +81,21 @@ a {
     background: black;
 }
 
+/* YouTube player: fills the card's width at a 16:9 shape, like the video files. */
+.video-embed {
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    background: black;
+}
+
+.video-embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 .writeup-button {
     display: inline-block;
     margin-top: 8px;
